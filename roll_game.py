@@ -1,64 +1,76 @@
+import pandas as pd
 import random 
-attempt_made_1 = 0
-attempt_left_1 = 3
-attempt_made_2 = 0
-attempt_left_2 = 3
+print("THIS IS A SIMPLE DICE GAME")
+print("Game detail:- \n ╰┈➤The player chooses a number. \n ╰┈➤ The computer rolls a dice\n ╰┈➤ If the number matches the computer's roll the player wins🏆.\n  ╰┈➤ else the player loses.❌️")
 
-print("\t'Welcome to the number guessing game!'\n\t'You have 3 attempts to guess a number'\n\tbetween 1 and 6. Good luck!\n")
-print("-----------'Let's start the game!'-----------\n")
+def roll():
+    return random.randint(1,6)
 
-choice = int(input("Choose a player (solo or multiplayer): \n1.Solo.\n2.Multiplayer.\n----->"))
+target = roll()
+running = True
+while running:
+        
+    choice = input("Choose stream(mode):\n A. |Computer|\n B. |Multiplayer| \n➜ ")
 
-if choice == 1:
-    
-    while attempt_made_1 < attempt_left_1:
-        def roll():
-            return random.randint(1,6)
-        target = roll() 
+    if choice == "A":
+
+        print("💻 Computer stream is selected. 💻")
+
         try:
-            guess = int(input(f"Enter your guess (1-6):"))
-            if 1<=guess<=6:
-                if guess == target:
-                    print("Congratulations! you got it right!")
-                    break
-                else:
-                    print("Wrong guess! Try agin.")
-                    attempt_made_1 += 1
-                    print(f"{attempt_left_1 - attempt_made_1} attempts left.")
-            else:
-                print("Invalid input! Please enter a number between 1 and 6.")
-                attempt_made_1 += 1
-                print(f"{attempt_left_1 - attempt_made_1} attempts left.")
-        except ValueError:
-            print("Invalid input! only number are allowed. example: 1-6")
-            attempt_made_1 += 1
-            print(f"{attempt_left_1 - attempt_made_1} attempts left.")
-elif choice == 2:
-    while attempt_made_2 < attempt_left_2:
-        def roll():
-            return random.randint(1,6)
-        target = roll()
-        try:
-            guess_1 = int(input("Player 1, enter your guess (1-6):"))
-            guess_2 = int(input("Player 2, Enter your guess (1-6):"))
-            if 1<=guess_1<=6 and 1<=guess_2<=6:
-                if guess_1 == target:
-                    print("🏆Player 1, Congratulations. you got it right.")
-                    break
-                elif guess_2 == target:
-                    print("🏆Player 2, Congratulations. you got it right.") 
-                    break   
-                else:
-                    print("wrong guess! Try again.")            
-                    attempt_made_2 -= 1
-                    print(f"{attempt_left_2 - attempt_made_2} attempts left.")
-        except ValueError:
-            print("invalid input. only numbers are allowed.")        
-            attempt_left_2 -= 1
-            print(f"{attempt_left_2 - attempt_made_2} attemtps left.")
-else:
-    print("Invalid choice!")
-    
-print(f"The number was", target)
+                n = int(input("enter your guess(1-6):"))
 
+                print(f"Player_guess = {n}")
+                print(f"The exact guess = {target}")
 
+                if 1<=n<=6:
+                    if n == target:
+                        print("🏆CONGRATULATIONS.🏆")
+                        print("You Won the Game.💪")
+                    else:
+                        print("🖥️ Computer wins.")
+                else:
+                    print("please insert only numbers between 1 and 6") 
+                    
+                if not input("Do you want to try again ? (y/n): ").lower() == "y":
+                    running = False
+                    print("𝓖𝓸𝓸𝓭𝓫𝔂𝓮👋")
+
+        except ValueError as v:
+                print(f"Please insert only numbers.{v} Try again.")
+
+    elif choice == "B":
+
+        print(" ⚔️ Multiplayer mode is selected! ⚔️ ")
+        try:   
+
+            n = int(input("How many players are gonna play?\n➜ "))
+            players = []
+            guesses = []
+            remarks = []
+
+            for x in range(n):
+
+                name = input(f"Player_({x+1})_name:")
+                hint = int(input(f"{name}_guess (1-6): "))
+                players.append(name)
+                guesses.append(hint)
+            for x,y in enumerate(guesses):
+                print(f"{players[x]} guesses : {y}. ")
+
+                if y == target:
+                    remarks.append(f"✔. 🏆 {players[x]} won the game ✅.")
+                else:
+                    remarks.append(f"✔. ⚠️ {players[x]} loss the game ❌.")
+            for x in remarks:
+                 print(x)
+
+            print(f"THE TARGET WAS {target}.")
+
+            if not input("Do you wanna play again (y/n) ? ").lower() == 'y':
+                 running = False
+                 print("𝓖𝓸𝓸𝓭𝓫𝔂𝓮👋")
+
+        except ValueError as v:
+             print(f"Please insert only numbers.{v} Try again.")
+        except Exception as e:
+             print(f"Unexpected error occured. {e} Try again.")
